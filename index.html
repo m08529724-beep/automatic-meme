@@ -23,12 +23,11 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 24px 16px;
+            padding: 22px 16px;
             overflow-x: hidden;
             text-align: center;
         }
 
-        /* العنوان والبادج */
         .header-title {
             font-size: 24px;
             font-weight: 800;
@@ -40,28 +39,27 @@
             display: inline-block;
             background: rgba(255, 255, 255, 0.08);
             color: #ffccd5;
-            padding: 5px 16px;
+            padding: 4px 14px;
             border-radius: 50px;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 700;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             border: 1px solid rgba(255, 209, 102, 0.3);
         }
 
-        /* عداد الأيام والوقت */
         .timer-box {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 8px;
-            max-width: 360px;
+            max-width: 350px;
             width: 100%;
             background: rgba(255, 255, 255, 0.06);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
-            padding: 12px 10px;
+            padding: 10px 8px;
             border-radius: 16px;
             border: 1px solid rgba(255, 209, 102, 0.25);
-            margin-bottom: 18px;
+            margin-bottom: 14px;
         }
 
         .timer-item {
@@ -71,7 +69,7 @@
         }
 
         .timer-num {
-            font-size: 19px;
+            font-size: 18px;
             font-weight: 800;
             color: #ffd166;
             line-height: 1.2;
@@ -79,125 +77,133 @@
         }
 
         .timer-label {
-            font-size: 11px;
+            font-size: 10.5px;
             color: #e8d8ff;
             font-weight: 600;
         }
 
         .counter {
-            font-size: 18px;
+            font-size: 20px;
             font-weight: 800;
             color: #fff;
-            margin-bottom: 14px;
+            margin-bottom: 8px;
             letter-spacing: 0.5px;
         }
 
-        /* دايرة النجوم */
-        .stars-ring {
+        /* شكل القلب بالـ 10 نجوم زي الصورة */
+        .heart-stars {
             position: relative;
-            width: 300px;
-            height: 260px;
-            margin: 0 auto 18px;
+            width: 320px;
+            height: 280px;
+            margin: 0 auto 14px;
         }
 
         .star-btn {
             position: absolute;
-            width: 50px;
-            height: 50px;
+            width: 48px;
+            height: 48px;
             border: none;
             background: transparent;
-            font-size: 38px;
+            font-size: 36px;
             line-height: 1;
             cursor: pointer;
             transform: translate(-50%, -50%);
-            color: rgba(255, 255, 255, 0.25);
+            color: rgba(255, 255, 255, 0.22);
             filter: grayscale(100%) brightness(0.85);
             transition: transform 0.25s ease, filter 0.25s ease, color 0.25s ease;
         }
 
         .star-btn.lit {
-            color: #ffd166;
+            color: #f4c44e;
             filter: none;
-            text-shadow: 0 0 14px rgba(255, 209, 102, 0.95), 0 0 28px rgba(255, 183, 3, 0.65);
-            transform: translate(-50%, -50%) scale(1.15);
+            text-shadow: 0 0 14px rgba(244, 196, 78, 0.95), 0 0 28px rgba(244, 196, 78, 0.65);
+            transform: translate(-50%, -50%) scale(1.14);
         }
 
         .star-btn:active {
             transform: translate(-50%, -50%) scale(0.95);
         }
 
-        /* مربع الكلام */
         .quote-box {
             max-width: 440px;
             width: 100%;
-            min-height: 110px;
+            min-height: 92px;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            gap: 10px;
-            padding: 16px;
+            gap: 6px;
+            padding: 14px 16px;
             background: rgba(255, 255, 255, 0.05);
             border-radius: 18px;
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .quote-main {
-            font-size: 18px;
+            font-size: 17.5px;
             font-weight: 700;
             color: #fff;
-            line-height: 1.8;
+            line-height: 1.75;
         }
 
         .quote-sub {
-            font-size: 14px;
+            font-size: 13px;
             color: #e8d8ff;
-            line-height: 1.6;
+        }
+
+        .final-section {
+            display: none;
+            margin-top: 16px;
+            animation: fadeUp 0.5s ease;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .final-line {
-            font-size: 19px;
+            font-size: 20px;
             font-weight: 800;
-            color: #ffccd5;
-            margin-top: 6px;
+            color: #fff;
+            margin-bottom: 14px;
         }
 
         .choices {
             display: flex;
             gap: 14px;
             justify-content: center;
-            margin-top: 20px;
             flex-wrap: wrap;
         }
 
         .choice-btn {
-            background: linear-gradient(135deg, #f4c44e, #d99b26);
+            background: #e5b842;
             color: #1c0f2e;
             border: none;
-            padding: 11px 30px;
+            padding: 11px 32px;
             border-radius: 999px;
-            font-size: 16px;
+            font-size: 17px;
             font-weight: 800;
             cursor: pointer;
-            box-shadow: 0 8px 22px rgba(244, 196, 78, 0.35);
+            box-shadow: 0 8px 20px rgba(229, 184, 66, 0.3);
             transition: transform 0.2s ease;
         }
 
         .choice-btn:active {
-            transform: scale(0.96);
+            transform: scale(0.95);
         }
 
         .reply-box {
-            margin-top: 16px;
+            margin-top: 14px;
             font-size: 16px;
             font-weight: 700;
             color: #ffd166;
-            min-height: 26px;
+            min-height: 24px;
         }
 
         .footer {
-            margin-top: 22px;
-            font-size: 13px;
-            color: rgba(255, 255, 255, 0.55);
+            margin-top: 18px;
+            font-size: 12.5px;
+            color: rgba(255, 255, 255, 0.6);
             font-weight: 600;
         }
     </style>
@@ -228,17 +234,19 @@
 
     <div class="counter" id="counter">0 من 10</div>
 
-    <div class="stars-ring" id="starsRing"></div>
+    <div class="heart-stars" id="heartStars"></div>
 
     <div class="quote-box">
         <div class="quote-main" id="quoteText">دوس على النجوم واحدة واحدة يا حمودي ✨</div>
-        <div class="quote-sub" id="quoteSub">كل نجمة فيها كلمة من قلبي ليك</div>
-        <div class="final-line" id="finalLine"></div>
+        <div class="quote-sub" id="quoteSub">كل نجمة هتقفل قلبنا أكتر</div>
     </div>
 
-    <div class="choices" id="choicesBox" style="display: none;">
-        <button class="choice-btn" onclick="answerLove('أكيد')">أكيد</button>
-        <button class="choice-btn" onclick="answerLove('طبعًا')">طبعًا</button>
+    <div class="final-section" id="finalSection">
+        <div class="final-line">من بين كل النجوم، اخترتك إنت ❤️</div>
+        <div class="choices">
+            <button class="choice-btn" onclick="answerLove('أكيد')">أكيد</button>
+            <button class="choice-btn" onclick="answerLove('طبعًا')">طبعًا</button>
+        </div>
     </div>
 
     <div class="reply-box" id="replyBox"></div>
@@ -246,7 +254,7 @@
     <div class="footer">اتكتب بكل حب عشانك يروحي ♥️🎀</div>
 
     <script>
-        // عداد الوقت من تاريخ الخطوبة (17 أبريل 2026)
+        // عداد الوقت من تاريخ الخطوبة: 17 أبريل 2026
         const engagementDate = new Date("2026-04-17T00:00:00").getTime();
 
         function updateCounter() {
@@ -267,46 +275,44 @@
         updateCounter();
         setInterval(updateCounter, 1000);
 
-        // الجمل العشر بتوع النجوم
+        // الجمل العشر
         const starMessages = [
-            "بحب أوي وجودك في يومي، حتى لو مجرد كلام بسيط منك بيخليني مبسوطة.",
-            "ربنا يخليك ليا بكل تفاصيلك الحلوة، وما يحرمنيش منك أبدًا.",
-            "بحب أوي لما أشوفك مبسوط، بحس إن الدنيا كلها حلوة.",
-            "أنت ليك معزة عندي متتوصفش، ومهما قلت مش هوفيك حقك.",
-            "يا بخت قلبي بيك وبكل حاجة حلوة فيك.",
-            "مش عارفة إيه اللي فيك، بس أنت بتعرف تخليني أحنّ عليك وأدلعك من غير ما أحس.",
-            "ربنا يديمك في حياتي نعمة حلوة كدا.",
-            "أنت من الناس اللي الواحد يحب يتأمل فيهم ويحمد ربنا عليهم.",
-            "بحب أشوفك ناجح ومبسوط وفخور بنفسك، دي من أكتر الحاجات اللي بتفرحني.",
-            "أنت غالي عندي أوي، وليك مكانة في قلبي محدش يعرف ياخدها."
+            "بحب أوي وجودك في يومي، حتى لو مجرد كلام بسيط منك بيخليني مبسوطة.🥹❣️",
+            "ربنا يخليك ليا بكل تفاصيلك الحلوة، وما يحرمنيش منك أبدًا.❣️❣️❣️",
+            "بحب أوي لما أشوفك مبسوط، بحس إن الدنيا كلها حلوة.🫂💗💗💗💗",
+            "أنت ليك معزة عندي متتوصفش، ومهما قلت مش هوفيك حقك.❤️❤️❤️❤️",
+            "يا بخت قلبي بيك وبكل حاجة حلوة فيك.❤️🫂",
+            "انت احن واجمل حد انا قابلتوا في حياتي 🤍🎀",
+            "من أجمل أقداري إنك بقيت جزء من أيامي❤️🤩",
+            "أنت حلو أوي في كل تفاصيلك وبحب وجودك في حياتي أوي🌏❣️",
+            "أنت حلو وبتحلى الدنيا معاك ويا بخت أيامي بوجودك فيها🎀💗",
+            "أنت غالي عندي أوي، وليك مكانة في قلبي محدش يعرف ياخدها.❣️🌚"
         ];
 
-        const finalChoiceText = "من بين كل النجوم، اخترتك إنت ❤️";
-
-        const positions = [
-            { x: 50, y: 10 },
-            { x: 74, y: 18 },
-            { x: 89, y: 40 },
-            { x: 85, y: 67 },
-            { x: 66, y: 86 },
-            { x: 34, y: 86 },
-            { x: 15, y: 67 },
-            { x: 11, y: 40 },
-            { x: 26, y: 18 },
-            { x: 50, y: 34 }
+        // إحداثيات القلب بـ 10 نجوم (تقفيل من القوسين فوق لحد الرأس تحت)
+        const heartPositions = [
+            { x: 32, y: 18 }, // 1 - قوس شمال فوق
+            { x: 68, y: 18 }, // 2 - قوس يمين فوق
+            { x: 16, y: 36 }, // 3 - كتف شمال
+            { x: 84, y: 36 }, // 4 - كتف يمين
+            { x: 50, y: 34 }, // 5 - نقطة التقاء القوسين
+            { x: 22, y: 60 }, // 6 - جنب شمال
+            { x: 78, y: 60 }, // 7 - جنب يمين
+            { x: 34, y: 80 }, // 8 - نزول شمال
+            { x: 66, y: 80 }, // 9 - نزول يمين
+            { x: 50, y: 95 }  // 10 - رأس القلب
         ];
 
-        const ring = document.getElementById("starsRing");
+        const container = document.getElementById("heartStars");
         const counterEl = document.getElementById("counter");
         const quoteTextEl = document.getElementById("quoteText");
         const quoteSubEl = document.getElementById("quoteSub");
-        const finalLineEl = document.getElementById("finalLine");
-        const choicesBoxEl = document.getElementById("choicesBox");
+        const finalSectionEl = document.getElementById("finalSection");
         const replyBoxEl = document.getElementById("replyBox");
 
         const litStars = new Set();
 
-        positions.forEach((pos, index) => {
+        heartPositions.forEach((pos, index) => {
             const btn = document.createElement("button");
             btn.className = "star-btn";
             btn.innerHTML = "★";
@@ -319,16 +325,15 @@
                 btn.classList.add("lit");
 
                 quoteTextEl.textContent = starMessages[index];
-                quoteSubEl.textContent = `نجمة رقم ${index + 1} من 10 ✨`;
+                quoteSubEl.textContent = `نجمة ${index + 1} من 10`;
                 counterEl.textContent = `${litStars.size} من 10`;
 
                 if (litStars.size === starMessages.length) {
-                    finalLineEl.textContent = finalChoiceText;
-                    choicesBoxEl.style.display = "flex";
+                    finalSectionEl.style.display = "block";
                 }
             });
 
-            ring.appendChild(btn);
+            container.appendChild(btn);
         });
 
         function answerLove(choice) {
