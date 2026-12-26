@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>نجوم حمودي ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            background: radial-gradient(circle at top, #281447 0%, #140926 55%, #090412 100%);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        /* العنوان والبادج */
+        .header-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #ffd166;
+            margin-bottom: 6px;
+        }
+
+        .date-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffccd5;
+            padding: 5px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            border: 1px solid rgba(255, 209, 102, 0.3);
+        }
+
+        /* عداد الأيام والوقت */
+        .timer-box {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            max-width: 360px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 12px 10px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 209, 102, 0.25);
+            margin-bottom: 18px;
+        }
+
+        .timer-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .timer-num {
+            font-size: 19px;
+            font-weight: 800;
+            color: #ffd166;
+            line-height: 1.2;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer-label {
+            font-size: 11px;
+            color: #e8d8ff;
+            font-weight: 600;
+        }
+
+        .counter {
+            font-size: 18px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        /* دايرة النجوم */
+        .stars-ring {
+            position: relative;
+            width: 300px;
+            height: 260px;
+            margin: 0 auto 18px;
+        }
+
+        .star-btn {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border: none;
+            background: transparent;
+            font-size: 38px;
+            line-height: 1;
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+            color: rgba(255, 255, 255, 0.25);
+            filter: grayscale(100%) brightness(0.85);
+            transition: transform 0.25s ease, filter 0.25s ease, color 0.25s ease;
+        }
+
+        .star-btn.lit {
+            color: #ffd166;
+            filter: none;
+            text-shadow: 0 0 14px rgba(255, 209, 102, 0.95), 0 0 28px rgba(255, 183, 3, 0.65);
+            transform: translate(-50%, -50%) scale(1.15);
+        }
+
+        .star-btn:active {
+            transform: translate(-50%, -50%) scale(0.95);
+        }
+
+        /* مربع الكلام */
+        .quote-box {
+            max-width: 440px;
+            width: 100%;
+            min-height: 110px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .quote-main {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.8;
+        }
+
+        .quote-sub {
+            font-size: 14px;
+            color: #e8d8ff;
+            line-height: 1.6;
+        }
+
+        .final-line {
+            font-size: 19px;
+            font-weight: 800;
+            color: #ffccd5;
+            margin-top: 6px;
+        }
+
+        .choices {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .choice-btn {
+            background: linear-gradient(135deg, #f4c44e, #d99b26);
+            color: #1c0f2e;
+            border: none;
+            padding: 11px 30px;
+            border-radius: 999px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(244, 196, 78, 0.35);
+            transition: transform 0.2s ease;
+        }
+
+        .choice-btn:active {
+            transform: scale(0.96);
+        }
+
+        .reply-box {
+            margin-top: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffd166;
+            min-height: 26px;
+        }
+
+        .footer {
+            margin-top: 22px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.55);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-title">إلى حمودي 🤍</div>
+    <div class="date-badge">💍 تاريخ خطوبتنا: 17 / 4 / 2026</div>
+
+    <div class="timer-box">
+        <div class="timer-item">
+            <span class="timer-num" id="days">0</span>
+            <span class="timer-label">يوم</span>
+        </div>
+        <div class="timer-item">
+            <span class="timer-num" id="hours">0</span>
+            <span class="timer-label">ساعة</span>
+        </div>
+        <div class="timer-item">
+            <span class="timer-num" id="minutes">0</span>
+            <span class="timer-label">دقيقة</span>
+        </div>
+        <div class="timer-item">
+            <span class="timer-num" id="seconds">0</span>
+            <span class="timer-label">ثانية</span>
+        </div>
+    </div>
+
+    <div class="counter" id="counter">0 من 10</div>
+
+    <div class="stars-ring" id="starsRing"></div>
+
+    <div class="quote-box">
+        <div class="quote-main" id="quoteText">دوس على النجوم واحدة واحدة يا حمودي ✨</div>
+        <div class="quote-sub" id="quoteSub">كل نجمة فيها كلمة من قلبي ليك</div>
+        <div class="final-line" id="finalLine"></div>
+    </div>
+
+    <div class="choices" id="choicesBox" style="display: none;">
+        <button class="choice-btn" onclick="answerLove('أكيد')">أكيد</button>
+        <button class="choice-btn" onclick="answerLove('طبعًا')">طبعًا</button>
+    </div>
+
+    <div class="reply-box" id="replyBox"></div>
+
+    <div class="footer">اتكتب بكل حب عشانك يروحي ♥️🎀</div>
+
+    <script>
+        // عداد الوقت من تاريخ الخطوبة (17 أبريل 2026)
+        const engagementDate = new Date("2026-04-17T00:00:00").getTime();
+
+        function updateCounter() {
+            const now = new Date().getTime();
+            const diff = Math.abs(now - engagementDate);
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days;
+            document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+            document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+        }
+
+        updateCounter();
+        setInterval(updateCounter, 1000);
+
+        // الجمل العشر بتوع النجوم
+        const starMessages = [
+            "بحب أوي وجودك في يومي، حتى لو مجرد كلام بسيط منك بيخليني مبسوطة.",
+            "ربنا يخليك ليا بكل تفاصيلك الحلوة، وما يحرمنيش منك أبدًا.",
+            "بحب أوي لما أشوفك مبسوط، بحس إن الدنيا كلها حلوة.",
+            "أنت ليك معزة عندي متتوصفش، ومهما قلت مش هوفيك حقك.",
+            "يا بخت قلبي بيك وبكل حاجة حلوة فيك.",
+            "مش عارفة إيه اللي فيك، بس أنت بتعرف تخليني أحنّ عليك وأدلعك من غير ما أحس.",
+            "ربنا يديمك في حياتي نعمة حلوة كدا.",
+            "أنت من الناس اللي الواحد يحب يتأمل فيهم ويحمد ربنا عليهم.",
+            "بحب أشوفك ناجح ومبسوط وفخور بنفسك، دي من أكتر الحاجات اللي بتفرحني.",
+            "أنت غالي عندي أوي، وليك مكانة في قلبي محدش يعرف ياخدها."
+        ];
+
+        const finalChoiceText = "من بين كل النجوم، اخترتك إنت ❤️";
+
+        const positions = [
+            { x: 50, y: 10 },
+            { x: 74, y: 18 },
+            { x: 89, y: 40 },
+            { x: 85, y: 67 },
+            { x: 66, y: 86 },
+            { x: 34, y: 86 },
+            { x: 15, y: 67 },
+            { x: 11, y: 40 },
+            { x: 26, y: 18 },
+            { x: 50, y: 34 }
+        ];
+
+        const ring = document.getElementById("starsRing");
+        const counterEl = document.getElementById("counter");
+        const quoteTextEl = document.getElementById("quoteText");
+        const quoteSubEl = document.getElementById("quoteSub");
+        const finalLineEl = document.getElementById("finalLine");
+        const choicesBoxEl = document.getElementById("choicesBox");
+        const replyBoxEl = document.getElementById("replyBox");
+
+        const litStars = new Set();
+
+        positions.forEach((pos, index) => {
+            const btn = document.createElement("button");
+            btn.className = "star-btn";
+            btn.innerHTML = "★";
+            btn.style.left = pos.x + "%";
+            btn.style.top = pos.y + "%";
+            btn.setAttribute("aria-label", `نجمة ${index + 1}`);
+
+            btn.addEventListener("click", () => {
+                litStars.add(index);
+                btn.classList.add("lit");
+
+                quoteTextEl.textContent = starMessages[index];
+                quoteSubEl.textContent = `نجمة رقم ${index + 1} من 10 ✨`;
+                counterEl.textContent = `${litStars.size} من 10`;
+
+                if (litStars.size === starMessages.length) {
+                    finalLineEl.textContent = finalChoiceText;
+                    choicesBoxEl.style.display = "flex";
+                }
+            });
+
+            ring.appendChild(btn);
+        });
+
+        function answerLove(choice) {
+            replyBoxEl.textContent = `${choice} يا حمودي، ربنا يخليك ليا العمر كله ♥️`;
+        }
+    </script>
+</body>
+</html>
